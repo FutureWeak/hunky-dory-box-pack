@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hunky Dory · Gift Box Factory Pack</title>
+<link rel="icon" href="web/icon.png">
+<style>
+  @font-face { font-family: "Caslon"; src: url("web/caslon.woff2") format("woff2"); font-display: swap; }
+  @font-face { font-family: "Raleway"; src: url("web/raleway.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  :root { --ink: #2B1A13; --soft: #6B5546; --gold: #B98245; --gold-l: #D8A16A; --ivory: #FBF7F0; --card: #FFFFFF; --line: #E9DDCB; --tiff: #87D0CB; --dark: #2E1912; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--ivory); color: var(--ink); font-family: "Raleway", system-ui, sans-serif; font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  img, video { display: block; max-width: 100%; }
+  a { color: inherit; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+  h1, h2 { font-family: "Caslon", Georgia, serif; font-weight: 400; margin: 0; line-height: 1.08; }
+  h2 { font-size: clamp(28px, 3.4vw, 40px); }
+  .eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
+  .muted { color: var(--soft); }
+
+  /* top bar */
+  .top { position: sticky; top: 0; z-index: 20; background: rgba(251, 247, 240, .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+  .top img { height: 38px; width: auto; }
+  .top nav { display: flex; gap: 22px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .top nav a { text-decoration: none; color: var(--soft); } .top nav a:hover { color: var(--ink); }
+  @media (max-width: 860px) { .top nav { display: none; } }
+
+  /* buttons */
+  .btn { display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 20px 0 16px; border-radius: 100px; border: 0; cursor: pointer; text-decoration: none;
+    font-family: inherit; font-weight: 800; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; background: var(--dark); color: #FBEBD8; transition: transform .2s, background .2s; white-space: nowrap; }
+  .btn:hover { transform: translateY(-2px); background: #4A2A1E; }
+  .btn svg { width: 18px; height: 18px; flex: 0 0 18px; }
+  .btn.gold { background: linear-gradient(180deg, #E9B983, #C98A4E); color: #2E1912; }
+  .btn.line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+  .btn.line:hover { background: #fff; }
+  .btn.sm { height: 38px; padding: 0 14px 0 12px; font-size: 11.5px; }
+  .size { font-weight: 600; opacity: .7; letter-spacing: .04em; }
+
+  /* hero */
+  .hero { padding: 54px 0 30px; }
+  .hero .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  @media (max-width: 900px) { .hero .grid { grid-template-columns: 1fr; } }
+  .hero h1 { font-size: clamp(40px, 5.4vw, 64px); margin-top: 12px; }
+  .hero p { font-size: 17px; color: var(--soft); max-width: 46ch; margin: 16px 0 24px; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .viewer { position: relative; border-radius: 22px; overflow: hidden; background: radial-gradient(70% 70% at 50% 45%, #FFFFFF 0%, #F3EFE9 70%, #E9E2D8 100%); box-shadow: 0 30px 60px -36px rgba(60, 30, 10, .55); aspect-ratio: 4 / 3; }
+  .viewer model-viewer { width: 100%; height: 100%; --poster-color: transparent; }
+  .viewer .tabs { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .viewer .tabs button { border: 0; cursor: pointer; padding: 8px 12px; border-radius: 100px; background: rgba(255, 255, 255, .85); color: var(--ink); font: 700 11px/1 "Raleway", sans-serif; letter-spacing: .08em; text-transform: uppercase; box-shadow: 0 4px 14px -6px rgba(0, 0, 0, .25); }
+  .viewer .tabs button.on { background: var(--dark); color: #FBEBD8; }
+  .viewer .hint { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); background: rgba(255,255,255,.7); padding: 6px 12px; border-radius: 100px; pointer-events: none; }
+  .viewer .open { position: absolute; top: 12px; right: 12px; }
+
+  /* specs strip */
+  .specs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 10px 0 0; }
+  @media (max-width: 900px) { .specs { grid-template-columns: 1fr 1fr; } }
+  .spec { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+  .spec b { display: block; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .spec span { font-size: 15px; } .spec small { display: block; color: var(--soft); font-size: 13px; margin-top: 2px; }
+
+  section.block { padding: 56px 0 10px; }
+  .block .head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 22px; flex-wrap: wrap; }
+  .block .head p { margin: 8px 0 0; color: var(--soft); max-width: 60ch; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+  .card .media { aspect-ratio: 4 / 3; background: #F3EFE9; overflow: hidden; }
+  .card .media img, .card .media video { width: 100%; height: 100%; object-fit: cover; }
+  .card .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .card h3 { margin: 0; font-size: 16px; font-weight: 800; }
+  .card p { margin: 0; font-size: 14px; color: var(--soft); }
+  .card .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+  .tag { display: inline-block; padding: 3px 9px; border-radius: 100px; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; background: #E9F5F3; color: #2E6E69; }
+  .tag.gold { background: #F7E9D6; color: #8A5A22; }
+
+  .files { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+  .file { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; padding: 16px 18px; border-top: 1px solid var(--line); }
+  .file:first-child { border-top: 0; }
+  .file b { display: block; font-size: 15px; } .file span { font-size: 13.5px; color: var(--soft); }
+  @media (max-width: 640px) { .file { grid-template-columns: 1fr; } }
+
+  .pdfhero { display: grid; grid-template-columns: .8fr 1.2fr; gap: 28px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px; }
+  .pdfhero img { border-radius: 12px; border: 1px solid var(--line); }
+  .pdfhero ul { margin: 10px 0 18px; padding-left: 18px; color: var(--soft); } .pdfhero li { margin: 3px 0; }
+  @media (max-width: 860px) { .pdfhero { grid-template-columns: 1fr; } }
+
+  .note { background: #FFF6E9; border: 1px solid #EED7B6; border-radius: 16px; padding: 16px 20px; font-size: 14.5px; }
+  .note ul { margin: 6px 0 0; padding-left: 18px; }
+  footer { margin-top: 70px; background: var(--dark); color: rgba(251, 235, 216, .8); padding: 34px 0; font-size: 13px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+  footer img { height: 34px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <img src="web/logo-head.png" alt="Hunky Dory by Kathy Hilton">
+    <nav><a href="#pdf">Tech pack</a><a href="#views">360°</a><a href="#print">Print files</a><a href="#photos">Photos</a><a href="#brand">Logos</a><a href="#models">3D</a></nav>
+    <a class="btn gold sm" href="https://github.com/FutureWeak/hunky-dory-box-pack/releases/latest/download/HD_Gift-Box_Factory-Pack_ALL.zip" data-dl><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download all</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap grid">
+      <div>
+        <div class="eyebrow">Factory pack · November 2026</div>
+        <h1>Hunky Dory gift boxes</h1>
+        <p>Everything needed to quote, sample and produce our rigid magnetic gift boxes: specs, print files, colours, 360° views, renders, photos and logos. Rotate the box on the right, download what you need below.</p>
+        <div class="actions">
+          <a class="btn gold" href="HD_Gift-Box_Factory-Pack.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Technical pack PDF <span class="size">5.5 MB</span></a>
+          <a class="btn line" href="https://github.com/FutureWeak/hunky-dory-box-pack/releases/latest/download/HD_Gift-Box_Factory-Pack_ALL.zip" data-dl><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Everything (ZIP) <span class="size">207 MB</span></a>
+        </div>
+      </div>
+      <div class="viewer">
+        <model-viewer id="mv" src="modelli-3d/HD_holiday-gift-box_4-lattine.glb" poster="web/poster-4.jpg" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="0" rotation-per-second="18deg"
+          camera-orbit="-30deg 62deg auto" field-of-view="24deg" environment-image="neutral" exposure="1" tone-mapping="neutral" shadow-intensity="1" shadow-softness=".7" animation-name="open" interaction-prompt="none" min-camera-orbit="auto 20deg auto" max-camera-orbit="auto 88deg 6m"></model-viewer>
+        <div class="hint">Drag to rotate · scroll to zoom</div>
+        <button class="btn sm open" id="openBtn" type="button">Open the lid</button>
+        <div class="tabs">
+          <button class="on" data-src="modelli-3d/HD_holiday-gift-box_4-lattine.glb" data-poster="web/poster-4.jpg">Gift box · 4 cans</button>
+          <button data-src="modelli-3d/HD_holiday-flavors-box_4-lattine.glb" data-poster="web/poster-4.jpg">Holiday Flavors</button>
+          <button data-src="modelli-3d/HD_gift-box-4_vuota.glb" data-poster="web/poster-4.jpg">Empty insert</button>
+          <button data-src="modelli-3d/HD_box-8-lattine.glb" data-poster="web/poster-8.jpg">8 cans</button>
+          <button data-src="modelli-3d/HD_box-8-lattine_strati.glb" data-poster="web/poster-8.jpg">8 cans · tiers</button>
+          <button data-src="modelli-3d/HD_box-8-lattine_vuota.glb" data-poster="web/poster-8.jpg">8 cans · empty</button>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="specs">
+        <div class="spec"><b>Holiday Gift Box</b><span>14" × 7.3" × 3.74"</span><small>355.6 × 185.4 × 95 mm · 4 cans · size to confirm</small></div>
+        <div class="spec"><b>8-can box · proposal</b><span>14" × 7.3" × 5.9"</span><small>355.6 × 185.4 × 150 mm · two tiers of 4</small></div>
+        <div class="spec"><b>Construction</b><span>Rigid, magnetic closure</span><small>Coated paper over chipboard · EVA foam insert</small></div>
+        <div class="spec"><b>Print & finish</b><span>CMYK inside and out</span><small>Matte · gold foil hot stamping · Tiffany Blue C46 M0 Y23 K0</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="pdf">
+    <div class="wrap">
+      <div class="head"><div><div class="eyebrow">Start here</div><h2>Technical pack</h2></div></div>
+      <div class="pdfhero">
+        <img src="web/pdf-cover.jpg" alt="Technical pack cover">
+        <div>
+          <p class="muted" style="margin:0">One PDF with everything the factory needs to quote and sample:</p>
+          <ul>
+            <li>Sizes and construction of the 4-can gift box, the 8-can proposal (two tiers) and the PR box</li>
+            <li>Print and finishing, colours, where the gold foil goes</li>
+            <li>360° views, product images, colourways, logos and brand palette</li>
+            <li>Open points to confirm before production</li>
+          </ul>
+          <a class="btn gold" href="HD_Gift-Box_Factory-Pack.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download PDF <span class="size">5.5 MB</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="views">
+    <div class="wrap">
+      <div class="head"><div><div class="eyebrow">360°</div><h2>360° views and renders</h2><p>Full turn of every box (MP4, 1600 × 1200) and eight still angles per box (JPG).</p></div></div>
+      <div class="cards" id="viewCards"></div>
+    </div>
+  </section>
+
+  <section class="block" id="print">
+    <div class="wrap">
+      <div class="head"><div><div class="eyebrow">Print</div><h2>Print files</h2><p>Vector PDFs at 1:1 scale with dieline, artwork and the gold foil layer. They are the PR box files: the gift box uses the same artwork, adapted to its confirmed size.</p></div></div>
+      <div class="files" id="printFiles"></div>
+    </div>
+  </section>
+
+  <section class="block" id="photos">
+    <div class="wrap">
+      <div class="head"><div><div class="eyebrow">Images</div><h2>Product images</h2></div><a class="btn line sm" href="zip/HD_foto.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>All photos (ZIP) <span class="size">4.9 MB</span></a></div>
+      <div class="cards" id="photoCards"></div>
+    </div>
+  </section>
+
+  <section class="block" id="brand">
+    <div class="wrap">
+      <div class="head"><div><div class="eyebrow">Brand</div><h2>Logos and colours</h2><p>Vector logos in AI, SVG, PDF and EPS, plus PNG. Gold on light and dark grounds, black for one-colour print.</p></div><a class="btn line sm" href="zip/HD_logo.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>All logos (ZIP) <span class="size">3.5 MB</span></a></div>
+      <div class="cards" id="logoCards"></div>
+    </div>
+  </section>
+
+  <section class="block" id="models">
+    <div class="wrap">
+      <div class="head"><div><div class="eyebrow">3D</div><h2>3D models</h2><p>GLB files: open in any 3D viewer, in Windows 3D Viewer or by dragging them into a browser-based glTF viewer.</p></div></div>
+      <div class="files" id="modelFiles"></div>
+      <div class="note" style="margin-top:22px">
+        <b>Before production</b>
+        <ul>
+          <li>Please confirm the gift box size (quoted 14" × 7.3" × 3.74") and send us the dieline at that size.</li>
+          <li>We need a colour proof of the Tiffany Blue and a foil proof of the gold.</li>
+          <li>Please send a sample of the EVA insert with a real 12 oz sleek can before the full run.</li>
+          <li>For the 8-can box, please quote 14" × 7.3" × 5.9" with two tiers of four (base tier plus a removable middle tray).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><img src="web/logo-head-light.png" alt="Hunky Dory"><span>Hunky Dory by Kathy Hilton · For production partners only</span></div>
+</footer>
+
+<script type="module" src="web/model-viewer.min.js"></script>
+<script>
+const DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>';
+const btn = (href, label, cls = "") => `<a class="btn sm ${cls}" href="${href}" download>${DL}${label}</a>`;
+const DATA = {"views": [{"title": "Holiday Gift Box · closed", "text": "4-can gift box, lid closed.", "video": "360/HD_holiday-gift-box-chiusa_360.mp4", "vsize": "5.4 MB", "poster": "web/v-holiday-gift-box-chiusa.jpg", "zip": "zip/HD_holiday-gift-box-chiusa_8-angoli.zip", "zsize": "1.1 MB"}, {"title": "Holiday Gift Box · open", "text": "Cosmo, Espresso Martini, Citrus Blossom, Green Tea Martini.", "video": "360/HD_holiday-gift-box-aperta_360.mp4", "vsize": "9.9 MB", "poster": "web/v-holiday-gift-box-aperta.jpg", "zip": "zip/HD_holiday-gift-box-aperta_8-angoli.zip", "zsize": "1.7 MB"}, {"title": "Holiday Gift Box · empty insert", "text": "EVA insert with four compartments, no cans.", "video": "360/HD_holiday-gift-box-vuota_360.mp4", "vsize": "5.6 MB", "poster": "web/v-holiday-gift-box-vuota.jpg", "zip": "zip/HD_holiday-gift-box-vuota_8-angoli.zip", "zsize": "1.1 MB"}, {"title": "Holiday Flavors Box · open", "text": "Pom-Tini, Crème Brûlée, Peppermint Plot Twist, Espresso Martini.", "video": "360/HD_holiday-flavors-box-aperta_360.mp4", "vsize": "8.4 MB", "poster": "web/v-holiday-flavors-box-aperta.jpg", "zip": "zip/HD_holiday-flavors-box-aperta_8-angoli.zip", "zsize": "1.5 MB"}, {"title": "8-can box · closed", "text": "Proposal, 14\" × 7.3\" × 5.9\", two tiers of four.", "video": "360/HD_box-8-lattine-chiusa_360.mp4", "vsize": "6.3 MB", "poster": "web/v-box-8-lattine-chiusa.jpg", "zip": "zip/HD_box-8-lattine-chiusa_8-angoli.zip", "zsize": "1.3 MB"}, {"title": "8-can box · open", "text": "Top tier: Cosmo, Espresso Martini, Citrus Blossom, Green Tea Martini.", "video": "360/HD_box-8-lattine-aperta_360.mp4", "vsize": "7.1 MB", "poster": "web/v-box-8-lattine-aperta.jpg", "zip": "zip/HD_box-8-lattine-aperta_8-angoli.zip", "zsize": "1.3 MB"}, {"title": "8-can box · tiers", "text": "Top tray lifted to show the second tier of four.", "video": "360/HD_box-8-lattine-strati_360.mp4", "vsize": "6.4 MB", "poster": "web/v-box-8-lattine-strati.jpg", "zip": "zip/HD_box-8-lattine-strati_8-angoli.zip", "zsize": "1.2 MB"}, {"title": "8-can box · empty insert", "text": "EVA insert, four compartments per tier.", "video": "360/HD_box-8-lattine-vuota_360.mp4", "vsize": "5.7 MB", "poster": "web/v-box-8-lattine-vuota.jpg", "zip": "zip/HD_box-8-lattine-vuota_8-angoli.zip", "zsize": "1.2 MB"}], "print": [{"title": "Prepress V1 · final artwork", "text": "All panels on the dieline, page 2 is the gold foil layer. 2026-04-06.", "href": "stampa/HD_PR-Box_Prepress_V1_2026-04-06.pdf", "size": "72.8 MB", "tag": "Final", "tagc": ""}, {"title": "Dieline V3", "text": "Blank dieline with structural specs and dimensions. 2026-03-29.", "href": "stampa/HD_PR-Box_Dieline_V3_2026-03-29.pdf", "size": "856 KB", "tag": "", "tagc": ""}, {"title": "Design V2 · Tiffany Blue", "text": "Earlier size, the colourway in production. 2026-03-12.", "href": "stampa/HD_PR-Box_Design-V2_Tiffany-Blue_2026-03-12.pdf", "size": "12.8 MB", "tag": "", "tagc": ""}, {"title": "Design V2 · Cranberry", "text": "Earlier size, alternative colourway. 2026-03-12.", "href": "stampa/HD_PR-Box_Design-V2_Cranberry_2026-03-12.pdf", "size": "11.4 MB", "tag": "Alt", "tagc": "gold"}, {"title": "Design V2 · Turquoise", "text": "Earlier size, alternative colourway. 2026-03-12.", "href": "stampa/HD_PR-Box_Design-V2_Turquoise_2026-03-12.pdf", "size": "11.4 MB", "tag": "Alt", "tagc": "gold"}], "photos": [{"title": "Closed with the holiday bow", "href": "foto/hd-gift-box-closed-bow.jpg", "size": "597 KB", "thumb": "web/p-hd-gift-box-closed-bow.jpg"}, {"title": "Holiday Gift Box, open", "href": "foto/hd-holiday-gift-box-open.jpg", "size": "1.0 MB", "thumb": "web/p-hd-holiday-gift-box-open.jpg"}, {"title": "Holiday Flavors Box, open", "href": "foto/hd-holiday-flavors-box-open.jpg", "size": "1.0 MB", "thumb": "web/p-hd-holiday-flavors-box-open.jpg"}, {"title": "With the gift note", "href": "foto/hd-holiday-gift-box-note.jpg", "size": "871 KB", "thumb": "web/p-hd-holiday-gift-box-note.jpg"}, {"title": "Closed and open", "href": "foto/hd-holiday-gift-box-pair.jpg", "size": "730 KB", "thumb": "web/p-hd-holiday-gift-box-pair.jpg"}, {"title": "Holiday Flavors Box, closed and open", "href": "foto/hd-holiday-flavors-box-pair.jpg", "size": "762 KB", "thumb": "web/p-hd-holiday-flavors-box-pair.jpg"}], "logos": [{"title": "Full logo · gold", "thumb": "web/l-Gold-Full-Logo-lockup.png", "files": [{"href": "logo/Gold Full Logo lockup.ai", "label": "AI"}, {"href": "logo/Gold Full Logo lockup.png", "label": "PNG"}, {"href": "logo/Gold Full Logo lockup.svg", "label": "SVG"}]}, {"title": "Full logo · black", "thumb": "web/l-Black-Full-Logo-lockup.png", "files": [{"href": "logo/Black Full Logo lockup.ai", "label": "AI"}, {"href": "logo/Black Full Logo lockup.svg", "label": "SVG"}]}, {"title": "Icon · gold", "thumb": "web/l-Hunky-Dory-Icon-Gold.png", "files": [{"href": "logo/Hunky Dory Icon-Gold.ai", "label": "AI"}, {"href": "logo/Hunky Dory Icon-Gold.eps", "label": "EPS"}, {"href": "logo/Hunky Dory Icon-Gold.pdf", "label": "PDF"}, {"href": "logo/Hunky Dory Icon-Gold.png", "label": "PNG"}, {"href": "logo/Hunky Dory Icon-Gold.svg", "label": "SVG"}]}, {"title": "Icon · black", "thumb": "web/l-Hunky-Dory-Icon-Black.png", "files": [{"href": "logo/Hunky Dory Icon-Black.ai", "label": "AI"}, {"href": "logo/Hunky Dory Icon-Black.eps", "label": "EPS"}, {"href": "logo/Hunky Dory Icon-Black.pdf", "label": "PDF"}, {"href": "logo/Hunky Dory Icon-Black.png", "label": "PNG"}, {"href": "logo/Hunky Dory Icon-Black.svg", "label": "SVG"}]}, {"title": "Icon + Kathy Hilton · gold", "thumb": "web/l-Gold-Icon-Hunky-Kathy-Lockup.png", "files": [{"href": "logo/Gold Icon Hunky Kathy Lockup.ai", "label": "AI"}, {"href": "logo/Gold Icon Hunky Kathy Lockup.png", "label": "PNG"}, {"href": "logo/Gold Icon Hunky Kathy Lockup.svg", "label": "SVG"}]}, {"title": "Icon + Kathy Hilton · black", "thumb": "web/l-Black-Icon-Hunky-Kathy-Lockup.png", "files": [{"href": "logo/Black Icon Hunky Kathy Lockup.ai", "label": "AI"}, {"href": "logo/Black Icon Hunky Kathy Lockup.svg", "label": "SVG"}]}], "models": [{"title": "Holiday Gift Box · 4 cans", "text": "Animated lid. Cosmo, Espresso Martini, Citrus Blossom, Green Tea Martini.", "href": "modelli-3d/HD_holiday-gift-box_4-lattine.glb", "size": "2.6 MB"}, {"title": "Holiday Flavors Box · 4 cans", "text": "Animated lid. Pom-Tini, Crème Brûlée, Peppermint Plot Twist, Espresso Martini.", "href": "modelli-3d/HD_holiday-flavors-box_4-lattine.glb", "size": "2.6 MB"}, {"title": "Gift box · empty insert", "text": "4 compartments, no cans.", "href": "modelli-3d/HD_gift-box-4_vuota.glb", "size": "1.1 MB"}, {"title": "8-can box", "text": "Proposal, two tiers of four, two of each core flavour. Animated lid.", "href": "modelli-3d/HD_box-8-lattine.glb", "size": "3.2 MB"}, {"title": "8-can box · tiers", "text": "Top tray lifted to show the second tier.", "href": "modelli-3d/HD_box-8-lattine_strati.glb", "size": "3.2 MB"}, {"title": "8-can box · empty insert", "text": "Four compartments per tier, no cans.", "href": "modelli-3d/HD_box-8-lattine_vuota.glb", "size": "1.5 MB"}]};
+document.getElementById("viewCards").innerHTML = DATA.views.map(v => `
+  <div class="card"><div class="media"><video src="${v.video}" poster="${v.poster}" muted loop playsinline preload="none"></video></div>
+    <div class="body"><h3>${v.title}</h3><p>${v.text}</p><div class="row">${btn(v.video, "Video 360° <span class='size'>" + v.vsize + "</span>")}${btn(v.zip, "8 angles <span class='size'>" + v.zsize + "</span>", "line")}</div></div></div>`).join("");
+document.getElementById("printFiles").innerHTML = DATA.print.map(f => `
+  <div class="file"><div><b>${f.title} ${f.tag ? `<span class="tag ${f.tagc || ""}">${f.tag}</span>` : ""}</b><span>${f.text}</span></div>${btn(f.href, "Download <span class='size'>" + f.size + "</span>")}</div>`).join("");
+document.getElementById("photoCards").innerHTML = DATA.photos.map(f => `
+  <div class="card"><div class="media"><img src="${f.thumb}" alt="${f.title}" loading="lazy"></div><div class="body"><h3>${f.title}</h3><div class="row">${btn(f.href, "Download <span class='size'>" + f.size + "</span>")}</div></div></div>`).join("");
+document.getElementById("logoCards").innerHTML = DATA.logos.map(f => `
+  <div class="card"><div class="media" style="background:#fff; display:grid; place-items:center"><img src="${f.thumb}" alt="${f.title}" style="width:78%; height:72%; object-fit:contain"></div>
+    <div class="body"><h3>${f.title}</h3><div class="row">${f.files.map(x => btn(x.href, x.label, "line")).join("")}</div></div></div>`).join("");
+document.getElementById("modelFiles").innerHTML = DATA.models.map(f => `
+  <div class="file"><div><b>${f.title}</b><span>${f.text}</span></div>${btn(f.href, "GLB <span class='size'>" + f.size + "</span>")}</div>`).join("");
+// videos play only on screen
+const vio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .4 });
+document.querySelectorAll("video").forEach(v => vio.observe(v));
+// the 3D viewer: switch boxes, open and close the lid
+const mv = document.getElementById("mv"), openBtn = document.getElementById("openBtn"); let open = false, raf = 0;
+const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+function tween(to) { cancelAnimationFrame(raf); const from = mv.currentTime, t0 = performance.now(), dur = mv.duration || 1.1;
+  (function step(now) { const k = Math.min(1, (now - t0) / 1200); mv.currentTime = from + (to * dur * .995 - from) * ease(k); if (k < 1) raf = requestAnimationFrame(step); })(t0); }
+function setOpen(o) { open = o; openBtn.textContent = o ? "Close the lid" : "Open the lid"; mv.cameraOrbit = o ? "-20deg 55deg auto" : "-30deg 62deg auto"; tween(o ? 1 : 0); }
+mv.addEventListener("load", () => { mv.animationName = "open"; mv.play(); mv.pause(); mv.currentTime = open ? (mv.duration || 1.1) * .995 : 0; });
+openBtn.addEventListener("click", () => setOpen(!open));
+document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
+  mv.poster = b.dataset.poster; mv.src = b.dataset.src; }));
+</script>
+</body>
+</html>
